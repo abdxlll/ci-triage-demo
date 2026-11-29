@@ -43,7 +43,7 @@ def sort_tasks(tasks: list[dict], by: str = "created") -> list[dict]:
     if by == "created":
         return sorted(tasks, key=lambda t: t["id"])
     if by == "priority":
-        return sorted(tasks, key=lambda t: (t["priority"], t["id"]))
+        return sorted(tasks, key=lambda t: (-t["priority"], t["id"]))
     if by == "due_date":
         # False < True, so tasks with a due date sort ahead of those without one.
         return sorted(
